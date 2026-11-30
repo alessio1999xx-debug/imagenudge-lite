@@ -277,7 +277,27 @@ class TestRegistryClient(unittest.TestCase):
             return FakeResp({"Link": link} if link else {}, json.dumps({"tags": tags}).encode())
 
         rc = inl.RegistryClient(urlopen=urlopen)
-        self.assertEqual(rc.list_tags(inl.ImageRef("ghcr.io/o/r:1.0.0")), ["1.0.0", "1.1.0", "1.2.0"])
+        err = io.StringIO()
+        with redirect_stderr(err):
+            tags = rc.list_tags(inl.ImageRef("ghcr.io/o/r:1.0.0"))
+        self.assertEqual(tags, ["1.0.0", "1.1.0", "1.2.0"])
+        self.assertNotIn("tag list truncated", err.getvalue())
+
+    def test_tag_list_truncated_warns(self):
+        pages = {
+            "https://ghcr.io/v2/o/r/tags/list?n=1000": (["1.0.0"], '</v2/o/r/tags/list?n=1000&last=1.0.0>; rel="next"'),
+        }
+
+        def urlopen(req, timeout=None, context=None):
+            tags, link = pages[req.full_url]
+            return FakeResp({"Link": link} if link else {}, json.dumps({"tags": tags}).encode())
+
+        rc = inl.RegistryClient(urlopen=urlopen)
+        err = io.StringIO()
+        with redirect_stderr(err):
+            tags = rc.list_tags(inl.ImageRef("ghcr.io/o/r:1.0.0"), max_pages=1)
+        self.assertEqual(tags, ["1.0.0"])
+        self.assertIn("warning: tag list truncated, newer-tag hint may be incomplete", err.getvalue())
 
     def test_error_messages(self):
         def make(code, hdr=None):

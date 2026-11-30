@@ -311,6 +311,8 @@ class RegistryClient:
                     nxt = "https://%s%s" % (host, nxt)
                 if nxt.startswith("https://%s/" % host):
                     url = nxt
+        if url:
+            print("warning: tag list truncated, newer-tag hint may be incomplete", file=sys.stderr)
         return tags
 
 
@@ -458,6 +460,7 @@ def build_parser() -> argparse.ArgumentParser:
             "Read-only: never pulls, never restarts. Exit 0 = up to date, 1 = updates available, 2 = error."
         ),
         epilog="Full version with compose files, alerts and JSON: " + PRO_URL,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument(
         "--socket",
