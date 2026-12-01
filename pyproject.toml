@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "imagenudge-lite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check running Docker containers for newer images: digest changes and newer version tags. Read-only, no pulls."
 readme = "README.md"
 license = "MIT"

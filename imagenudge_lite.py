@@ -14,7 +14,7 @@ available, 2 = error (Docker socket not reachable, bad arguments, or no image
 could be checked at all).
 
 Full version (compose files, webhook / ntfy / SMTP alerts, JSON output):
-https://py-forge.com/products/imagenudge-container-update-notifier?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite
+https://py-forge.com/products/imagenudge-container-update-notifier?utm_source=github&utm_medium=cli&utm_campaign=imagenudge-lite
 """
 
 import argparse
@@ -30,13 +30,13 @@ import urllib.parse
 import urllib.request
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 DEFAULT_SOCKET = "/var/run/docker.sock"
 USER_AGENT = "imagenudge-lite/" + __version__
 PRO_URL = (
     "https://py-forge.com/products/imagenudge-container-update-notifier"
-    "?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite"
+    "?utm_source=github&utm_medium=cli&utm_campaign=imagenudge-lite"
 )
 MANIFEST_ACCEPT = ", ".join(
     [
